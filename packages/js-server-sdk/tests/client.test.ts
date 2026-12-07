@@ -1,5 +1,7 @@
+import { verify } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
 import { FishjamClient } from '../src/client';
+import { signViewerToken } from '../src/viewer_token';
 import {
   UnauthorizedException,
   RoomNotFoundException,
@@ -8,7 +10,7 @@ import {
   RecordingNotFoundException,
 } from '../src/exceptions';
 import { RoomType } from '@fishjam-cloud/fishjam-openapi';
-import type { RoomId, PeerId, RecordingId } from '../src/types';
+import type { RoomId, PeerId, RecordingId, SigningKeyId } from '../src/types';
 
 const FISHJAM_ID = process.env.FISHJAM_ID!;
 const FISHJAM_MANAGEMENT_TOKEN = process.env.FISHJAM_MANAGEMENT_TOKEN!;
@@ -260,5 +262,53 @@ describe('createMoqAccess', () => {
     const client = createClient('invalid');
 
     await expect(client.createMoqAccess()).rejects.toThrow(UnauthorizedException);
+  });
+});
+
+describe('signing keys', () => {
+  it('creates a signing key whose public key verifies viewer tokens signed with its private key', async () => {
+    const client = createClient();
+    const signingKey = await client.createSigningKey({ name: 'js-server-sdk-test' });
+
+    try {
+      expect(signingKey).toMatchObject({ name: 'js-server-sdk-test', algorithm: 'RS256', fishjamManaged: false });
+
+      const token = signViewerToken(
+        { id: signingKey.id, privateKey: signingKey.privateKey! },
+        { roomId: 'stream-1' as RoomId }
+      );
+      const [header, claims, signature] = token.split('.');
+      const publicKey = Buffer.from(signingKey.publicKey, 'base64').toString();
+
+      expect(verify('sha256', Buffer.from(`${header}.${claims}`), publicKey, Buffer.from(signature, 'base64url'))).toBe(
+        true
+      );
+    } finally {
+      await client.deleteSigningKey(signingKey.id);
+    }
+  });
+
+  it('gets and lists a signing key without its private key', async () => {
+    const client = createClient();
+    const { id } = await client.createSigningKey();
+
+    try {
+      const signingKey = await client.getSigningKey(id);
+      const allSigningKeys = await client.getAllSigningKeys();
+
+      expect(signingKey.id).toBe(id);
+      expect(signingKey.privateKey).toBeUndefined();
+      expect(allSigningKeys.some((key) => key.id === id)).toBe(true);
+    } finally {
+      await client.deleteSigningKey(id);
+    }
+  });
+
+  it('throws FishjamNotFoundException for a non-existent signing key', async () => {
+    const client = createClient();
+
+    await expect(client.getSigningKey('00000000-0000-0000-0000-000000000000' as SigningKeyId)).rejects.toThrow(
+      FishjamNotFoundException
+    );
   });
 });
