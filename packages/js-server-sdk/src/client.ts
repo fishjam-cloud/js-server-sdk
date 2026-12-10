@@ -27,7 +27,7 @@ import type {
 } from './types';
 import { mapException } from './exceptions/mapper';
 import { RecordingsApiWithTemplates } from './recordings';
-import { getFishjamUrl, getLivestreamWhipUrl, toBlob } from './utils';
+import { getFishjamUrl, getLivestreamWhipUrl, normalizePeerWebsocketUrl, toBlob } from './utils';
 import { FishjamAgent, TrackId } from './agent';
 import packageJson from '../package.json';
 
@@ -178,15 +178,25 @@ export class FishjamClient {
 
   /**
    * Create a new peer assigned to a room.
+   *
+   * Pass `peerToken` and `peerWebsocketUrl` to the client app. Connecting to `peerWebsocketUrl`
+   * reaches the media server that hosts the room directly. It is `undefined` if the server did not return one.
    */
-  async createPeer(roomId: RoomId, options: PeerOptionsWebRTC = {}): Promise<{ peer: Peer; peerToken: string }> {
+  async createPeer(
+    roomId: RoomId,
+    options: PeerOptionsWebRTC = {}
+  ): Promise<{ peer: Peer; peerToken: string; peerWebsocketUrl?: string }> {
     try {
       const { data } = await this.roomApi.addPeer({
         roomId,
         peerConfig: { type: 'webrtc', options },
       });
 
-      return { peer: data.peer as Peer, peerToken: data.token };
+      return {
+        peer: data.peer as Peer,
+        peerToken: data.token,
+        peerWebsocketUrl: normalizePeerWebsocketUrl(data.peer_websocket_url),
+      };
     } catch (error) {
       throw await mapException(error);
     }
