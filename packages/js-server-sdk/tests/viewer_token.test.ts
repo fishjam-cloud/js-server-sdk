@@ -64,4 +64,14 @@ describe('signViewerToken', () => {
 
     expect(claims).toMatchObject({ jti: 'viewer-1', exp: nowSeconds + 60 });
   });
+
+  it.each(['', 'a'.repeat(129), 'é'.repeat(65)])('rejects a viewer ID outside 1 to 128 bytes', (viewerId) => {
+    expect(() => signViewerToken(signingKey, { roomId, viewerId })).toThrow(RangeError);
+  });
+
+  it('accepts a 128 byte viewer ID', () => {
+    const { claims } = decodeToken(signViewerToken(signingKey, { roomId, viewerId: 'a'.repeat(128) }));
+
+    expect(claims.jti).toBe('a'.repeat(128));
+  });
 });
