@@ -21,7 +21,7 @@ const toBase64Url = (value: object) => Buffer.from(JSON.stringify(value)).toStri
  * declare const roomId: RoomId;
  * // ---cut---
  * const token = signViewerToken(
- *   { id: process.env.SIGNING_KEY_ID as SigningKeyId, privateKey: process.env.SIGNING_KEY_PRIVATE_KEY! },
+ *   { id: process.env.FISHJAM_SIGNING_KEY_ID as SigningKeyId, privateKey: process.env.FISHJAM_SIGNING_KEY_PRIVATE_KEY! },
  *   { roomId, expiresIn: 60 * 60 },
  * );
  * ```
