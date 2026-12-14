@@ -12,7 +12,8 @@ const toBase64Url = (value: object) => Buffer.from(JSON.stringify(value)).toStri
  * {@link FishjamClient.createSigningKey}. The token lets one viewer watch a private livestream of the
  * key's owner. It can't be revoked: it stays valid until it expires, even if the viewer is deleted.
  *
- * @throws RangeError when the viewer ID isn't from 1 to 128 bytes long.
+ * @throws RangeError when the viewer ID isn't from 1 to 128 bytes long, or the lifetime isn't a positive whole
+ * number of seconds.
  *
  * @example
  * ```ts
@@ -34,6 +35,9 @@ export const signViewerToken = (
   const viewerIdBytes = Buffer.byteLength(viewerId);
   if (viewerIdBytes < 1 || viewerIdBytes > MAX_VIEWER_ID_BYTES) {
     throw new RangeError('The viewer ID must be from 1 to 128 bytes long');
+  }
+  if (!Number.isInteger(expiresIn) || expiresIn <= 0) {
+    throw new RangeError('The token lifetime must be a positive whole number of seconds');
   }
 
   const issuedAt = Math.floor(Date.now() / 1000);

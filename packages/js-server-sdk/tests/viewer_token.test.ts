@@ -74,4 +74,8 @@ describe('signViewerToken', () => {
 
     expect(claims.jti).toBe('a'.repeat(128));
   });
+
+  it.each([0, -60, 1.5, NaN])('rejects a lifetime that is not a positive whole number of seconds', (expiresIn) => {
+    expect(() => signViewerToken(signingKey, { roomId, expiresIn })).toThrow(RangeError);
+  });
 });
