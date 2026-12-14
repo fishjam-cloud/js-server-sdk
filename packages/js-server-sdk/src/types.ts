@@ -6,6 +6,7 @@ import {
   Recording as OpenApiRecording,
   RecordingConfig,
   RoomConfig,
+  SigningKey as OpenApiSigningKey,
   TemplateSource,
   TrackType as OpenApiTrackType,
 } from '@fishjam-cloud/fishjam-openapi';
@@ -77,6 +78,39 @@ export type RecordingStatus = 'active' | 'finished' | 'available' | 'failed';
  * A recording and its current lifecycle status.
  */
 export type Recording = Override<OpenApiRecording, { id: RecordingId; status: RecordingStatus }>;
+
+/**
+ * ID of a signing key, sent as `kid` in the header of viewer tokens.
+ * Signing key can be created with {@link FishjamClient.createSigningKey}.
+ */
+export type SigningKeyId = Brand<string, 'SigningKeyId'>;
+
+/**
+ * RSA key pair that signs livestream viewer tokens. `privateKey` is present only in the response of
+ * {@link FishjamClient.createSigningKey}; Fishjam doesn't store it.
+ */
+export type SigningKey = Override<OpenApiSigningKey, { id: SigningKeyId }>;
+
+/**
+ * Signing key that signs viewer tokens in {@link signViewerToken}: its ID and the base64-encoded PEM private key
+ * returned by {@link FishjamClient.createSigningKey}.
+ */
+export type ViewerTokenSigningKey = { id: SigningKeyId; privateKey: string };
+
+/**
+ * Options of a viewer token signed with {@link signViewerToken}.
+ */
+export type ViewerTokenOptions = {
+  /** Livestream room the viewer may watch. */
+  roomId: RoomId;
+  /**
+   * ID of the viewer, from 1 to 128 bytes. A viewer connecting with an ID that already watches the
+   * livestream replaces the previous connection. Defaults to a random UUID.
+   */
+  viewerId?: string;
+  /** Lifetime of the token in seconds. Defaults to 24 hours. */
+  expiresIn?: number;
+};
 
 /**
  * Configuration of a recording that captures an existing composition.

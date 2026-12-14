@@ -11,6 +11,8 @@ import {
   PeerOptionsVapi,
   PeerOptionsAgent,
   MoqAccessConfig,
+  SigningKeysApi,
+  SigningKeyConfig,
   type Middleware,
 } from '@fishjam-cloud/fishjam-openapi';
 import type {
@@ -23,6 +25,8 @@ import type {
   Room,
   RoomId,
   Peer,
+  SigningKey,
+  SigningKeyId,
   TemplateRecordingConfig,
 } from './types';
 import { mapException } from './exceptions/mapper';
@@ -44,6 +48,7 @@ export class FishjamClient {
   private readonly credentialsApi: CredentialsApi;
   private readonly recordingsApi: RecordingsApiWithTemplates;
   private readonly trackForwardingsApi: TrackForwardingsApi;
+  private readonly signingKeysApi: SigningKeysApi;
   private readonly fishjamConfig: FishjamConfig;
   private deprecationWarningShown: boolean = false;
 
@@ -86,6 +91,7 @@ export class FishjamClient {
     this.credentialsApi = new CredentialsApi(apiConfig);
     this.recordingsApi = new RecordingsApiWithTemplates(apiConfig);
     this.trackForwardingsApi = new TrackForwardingsApi(apiConfig);
+    this.signingKeysApi = new SigningKeysApi(apiConfig);
     this.fishjamConfig = config;
   }
 
@@ -451,6 +457,54 @@ export class FishjamClient {
       await this.recordingsApi.deleteRecording({ recordingId });
     } catch (error) {
       throw await mapException(error, 'recording');
+    }
+  }
+
+  /**
+   * Generate an RSA key pair for signing livestream viewer tokens with {@link signViewerToken}.
+   * The private key is returned only by this call, so store it securely.
+   */
+  async createSigningKey(config: SigningKeyConfig = {}): Promise<SigningKey> {
+    try {
+      const { data } = await this.signingKeysApi.createSigningKey({ signingKeyConfig: config });
+      return data as SigningKey;
+    } catch (error) {
+      throw await mapException(error);
+    }
+  }
+
+  /**
+   * Get a signing key with its public key.
+   */
+  async getSigningKey(signingKeyId: SigningKeyId): Promise<SigningKey> {
+    try {
+      const { data } = await this.signingKeysApi.getSigningKey({ signingKeyId });
+      return data as SigningKey;
+    } catch (error) {
+      throw await mapException(error);
+    }
+  }
+
+  /**
+   * Get a list of all signing keys.
+   */
+  async getAllSigningKeys(): Promise<SigningKey[]> {
+    try {
+      const { data } = await this.signingKeysApi.listSigningKeys();
+      return data as SigningKey[];
+    } catch (error) {
+      throw await mapException(error);
+    }
+  }
+
+  /**
+   * Delete a signing key. Viewers can no longer connect with tokens signed by it, while connected viewers keep watching.
+   */
+  async deleteSigningKey(signingKeyId: SigningKeyId): Promise<void> {
+    try {
+      await this.signingKeysApi.deleteSigningKey({ signingKeyId });
+    } catch (error) {
+      throw await mapException(error);
     }
   }
 }
