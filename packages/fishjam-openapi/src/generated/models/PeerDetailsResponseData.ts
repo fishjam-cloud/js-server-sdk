@@ -34,9 +34,10 @@ export interface PeerDetailsResponseData {
      */
     peer: Peer;
     /**
-     * Websocket URL to which peer has to connect
+     * Deprecated: use peer.connectUrl instead. Websocket URL to which peer has to connect, without the scheme
      * @type {string}
      * @memberof PeerDetailsResponseData
+     * @deprecated
      */
     peer_websocket_url?: string;
     /**

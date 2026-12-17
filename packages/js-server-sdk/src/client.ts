@@ -184,6 +184,9 @@ export class FishjamClient {
 
   /**
    * Create a new peer assigned to a room.
+   *
+   * Pass `peer.connectUrl` to the client app together with `peerToken`. It is the full URL
+   * the peer connects to, to be opened exactly as received. Servers that don't return it leave it `undefined`.
    */
   async createPeer(roomId: RoomId, options: PeerOptionsWebRTC = {}): Promise<{ peer: Peer; peerToken: string }> {
     try {
@@ -212,7 +215,13 @@ export class FishjamClient {
         peerConfig: { type: 'agent', options },
       });
 
-      const agent = new FishjamAgent(this.fishjamConfig, data.token, callbacks, data.peer_websocket_url);
+      const agent = new FishjamAgent(
+        this.fishjamConfig,
+        data.token,
+        callbacks,
+        data.peer_websocket_url,
+        data.peer.connectUrl
+      );
       await agent.awaitConnected();
 
       return { agent: agent, peer: data.peer as Peer };

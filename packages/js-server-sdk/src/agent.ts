@@ -52,10 +52,17 @@ export class FishjamAgent extends (EventEmitter as new () => TypedEmitter<AgentE
   private readonly connectionPromise: Promise<void>;
   private readonly pendingImageCaptures = new Map<string, PendingImageCapture>();
 
-  constructor(config: FishjamConfig, agentToken: string, callbacks?: AgentCallbacks, peerWebsocketUrl?: string) {
+  constructor(
+    config: FishjamConfig,
+    agentToken: string,
+    callbacks?: AgentCallbacks,
+    peerWebsocketUrl?: string,
+    connectUrl?: string
+  ) {
     super();
 
-    const websocketUrl = getAgentWebsocketUrl(config, peerWebsocketUrl);
+    // `connectUrl` is opened as is; without it, the URL is derived from `peerWebsocketUrl` or the Fishjam URL.
+    const websocketUrl = connectUrl || getAgentWebsocketUrl(config, peerWebsocketUrl);
 
     this.client = new WebSocket(websocketUrl);
 
