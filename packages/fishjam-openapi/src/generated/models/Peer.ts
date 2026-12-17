@@ -56,6 +56,12 @@ import {
  */
 export interface Peer {
     /**
+     * Full URL the peer connects to. Clients open it exactly as received, without changing its path, query or scheme; the scheme names the transport. Absent for peers that don't connect themselves, such as VAPI peers.
+     * @type {string}
+     * @memberof Peer
+     */
+    connectUrl?: string;
+    /**
      * Assigned peer id
      * @type {string}
      * @memberof Peer
@@ -125,6 +131,7 @@ export function PeerFromJSONTyped(json: any, ignoreDiscriminator: boolean): Peer
     }
     return {
         
+        'connectUrl': json['connectUrl'] == null ? undefined : json['connectUrl'],
         'id': json['id'],
         'metadata': json['metadata'],
         'status': PeerStatusFromJSON(json['status']),
@@ -146,6 +153,7 @@ export function PeerToJSONTyped(value?: Peer | null, ignoreDiscriminator: boolea
 
     return {
         
+        'connectUrl': value['connectUrl'],
         'id': value['id'],
         'metadata': value['metadata'],
         'status': PeerStatusToJSON(value['status']),
