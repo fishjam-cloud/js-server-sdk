@@ -2487,12 +2487,12 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@swmansion/smelter@npm:0.4.0":
-  version: 0.4.0
-  resolution: "@swmansion/smelter@npm:0.4.0"
+"@swmansion/smelter@npm:0.3.0":
+  version: 0.3.0
+  resolution: "@swmansion/smelter@npm:0.3.0"
   peerDependencies:
     react: "*"
-  checksum: 10c0/c1539740c063f4c2d7491b19aad0a048202782323bee868e95424cc2d1894df22ea90a3aab1fec1677674dbeb3b92ceffa4bfac9bb6ea0bf07dff97c5ef70e20
+  checksum: 10c0/3d40fda353193fe3bae3b9fe13e146e654613ce817a6b8e0c12c924e3a7361d49b99a0e1bfa9a0c768aa461524dabcc5fe37da993c4ea110458c77ed4edd98b0
   languageName: node
   linkType: hard
 
@@ -2701,6 +2701,16 @@ __metadata:
     "@types/prop-types": "npm:*"
     csstype: "npm:^3.2.2"
   checksum: 10c0/44180549dd045f536ececd39e39aacdf828e76adc1c4a90b132f453e23cc370c4648d9102ae401172ebd8fd8b1977a901a39e214e53ec77171b27514b588c179
+  languageName: node
+  linkType: hard
+
+"@types/react@npm:^18.3.0":
+  version: 18.3.33
+  resolution: "@types/react@npm:18.3.33"
+  dependencies:
+    "@types/prop-types": "npm:*"
+    csstype: "npm:^3.2.2"
+  checksum: 10c0/8b9c0d1a0b3933d09f84b9b767006182cf89739891ed7567f6ae7efbae8a45f78a48702f78a1e6d4dbc057e52b9557baf8581346a5e00ee756cca8e958689e87
   languageName: node
   linkType: hard
 
@@ -3596,12 +3606,12 @@ __metadata:
     "@fishjam-cloud/composition-cli": "workspace:*"
     "@fishjam-cloud/js-server-sdk": "workspace:*"
     "@hono/node-server": "npm:^1.13.0"
-    "@swmansion/smelter": "npm:0.4.0"
+    "@swmansion/smelter": "npm:0.3.0"
     "@types/node": "npm:^26.6.12"
-    "@types/react": "npm:^19.3.3"
+    "@types/react": "npm:^18.3.0"
     hono: "npm:^4.6.0"
     prettier: "npm:^3.10.2"
-    react: "npm:^19.3.1"
+    react: "npm:^18.3.1"
     typescript: "npm:^5.9.3"
   languageName: unknown
   linkType: soft
@@ -5451,7 +5461,7 @@ __metadata:
   languageName: node
   linkType: hard
 
-"js-tokens@npm:^4.0.0":
+"js-tokens@npm:^3.0.0 || ^4.0.0, js-tokens@npm:^4.0.0":
   version: 4.0.0
   resolution: "js-tokens@npm:4.0.0"
   checksum: 10c0/e248708d377aa058eacf2037b07ded847790e6de892bbad3dac0abba2e759cb9f121b00099a65195616badcb6eca8d14d975cb3e89eb1cfda644756402c8aeed
@@ -5673,6 +5683,17 @@ __metadata:
   version: 5.2.3
   resolution: "long@npm:5.2.3"
   checksum: 10c0/6a0da658f5ef683b90330b1af76f06790c623e148222da9d75b60e266bbf88f803232dd21464575681638894a84091616e7f89557aa087fd14116c0f4e0e43d9
+  languageName: node
+  linkType: hard
+
+"loose-envify@npm:^1.1.0":
+  version: 1.4.0
+  resolution: "loose-envify@npm:1.4.0"
+  dependencies:
+    js-tokens: "npm:^3.0.0 || ^4.0.0"
+  bin:
+    loose-envify: cli.js
+  checksum: 10c0/655d110220983c1a4b9c0c679a2e8016d4b67f6e9c7b5435ff5979ecdb20d0813f4dec0a08674fcbdd4846a3f07edbb50a36811fd37930b94aaa0d9daceb017e
   languageName: node
   linkType: hard
 
@@ -6551,6 +6572,15 @@ __metadata:
   version: 0.17.0
   resolution: "react-refresh@npm:0.17.0"
   checksum: 10c0/002cba940384c9930008c0bce26cac97a9d5682bc623112c2268ba0c155127d9c178a9a5cc2212d560088d60dfd503edd808669a25f9b377f316a32361d0b23c
+  languageName: node
+  linkType: hard
+
+"react@npm:^18.3.1":
+  version: 18.3.1
+  resolution: "react@npm:18.3.1"
+  dependencies:
+    loose-envify: "npm:^1.1.0"
+  checksum: 10c0/283e8c5efcf37802c9d1ce767f302dd569dd97a70d9bb8c7be79a789b9902451e0d16334b05d73299b20f048cbc3c7d288bbbde10b701fa194e2089c237dbea3
   languageName: node
   linkType: hard
 
