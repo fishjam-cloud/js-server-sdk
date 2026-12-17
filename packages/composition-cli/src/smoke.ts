@@ -83,7 +83,7 @@ function loadInWorker(bundleUrl: URL, timeoutMs: number): Promise<string[]> {
       finish(isComponent ? [] : ['default export is not a React component']);
     });
     worker.once('error', (err) => {
-      finish([`bundle threw while loading: ${err.message}`]);
+      finish([`bundle threw while loading: ${err instanceof Error ? err.message : String(err)}`]);
     });
     worker.once('exit', () => {
       finish(['bundle exited before the smoke check completed']);
