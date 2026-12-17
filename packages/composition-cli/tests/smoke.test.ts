@@ -18,4 +18,10 @@ describe('smokeLoadBundle', () => {
     expect(violations).toHaveLength(1);
     expect(violations[0]).toMatch(/did not finish loading/);
   });
+
+  it('reports a bundle that throws a value with no string form', async () => {
+    const source = `throw { toString: null };\nexport default function App() {\n  return null;\n}\n`;
+
+    expect(await smokeLoadBundle(source, manifest)).toEqual(['bundle threw while loading: { toString: null }']);
+  });
 });

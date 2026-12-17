@@ -27,6 +27,7 @@ export {
   RecordingSource,
   CompositionSource,
   TemplateSource,
+  SigningKeyConfig,
 } from '@fishjam-cloud/fishjam-openapi';
 
 export type {
@@ -92,6 +93,7 @@ export type {
 export { ServerMessage } from '@fishjam-cloud/fishjam-proto';
 export { FishjamWSNotifier } from './ws_notifier';
 export { decodeServerNotifications, verifyWebhookSignature } from './webhook';
+export { signViewerToken } from './viewer_token';
 export type {
   Track,
   ServerNotification,
