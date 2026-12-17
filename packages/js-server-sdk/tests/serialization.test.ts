@@ -63,3 +63,29 @@ describe('addPeer request body serialization', () => {
     expect(capturedBody.options.subscribeMode).toBe('manual');
   });
 });
+
+describe('addPeer response deserialization', () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('createPeer returns the peer with its connectUrl and the peer token', async () => {
+    const connectUrl = 'wss://media.example.com/socket/peer/websocket';
+    vi.stubGlobal(
+      'fetch',
+      stubFetch({
+        data: {
+          ...peerResponse.data,
+          peer: { ...peerResponse.data.peer, connectUrl },
+          peer_websocket_url: 'media.example.com/socket/peer/websocket',
+        },
+      })
+    );
+
+    const result = await makeClient().createPeer('room-1' as RoomId);
+
+    expect(Object.keys(result)).toEqual(['peer', 'peerToken']);
+    expect(result.peer.connectUrl).toBe(connectUrl);
+    expect(result.peerToken).toBe('t1');
+  });
+});

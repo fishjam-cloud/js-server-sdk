@@ -24,21 +24,11 @@ export const getFishjamUrl = (config: FishjamConfig) => {
 
 const AGENT_SOCKET_PATH = '/socket/agent/websocket';
 
-/**
- * Turns the peer websocket URL returned by the server into a ws(s):// URL.
- * The server may return the address without a scheme (e.g. `host/socket/peer/websocket`).
- */
-export const normalizePeerWebsocketUrl = (peerWebsocketUrl?: string): string | undefined => {
-  if (!peerWebsocketUrl) return undefined;
-  const url = new URL(peerWebsocketUrl.includes('://') ? peerWebsocketUrl : `https://${peerWebsocketUrl}`);
-  url.protocol = url.protocol.replace('http', 'ws');
-  return url.href;
-};
-
 export const getAgentWebsocketUrl = (config: FishjamConfig, peerWebsocketUrl?: string): string => {
-  const normalizedUrl = normalizePeerWebsocketUrl(peerWebsocketUrl);
-  if (normalizedUrl) {
-    const url = new URL(normalizedUrl);
+  if (peerWebsocketUrl) {
+    // The server may return the address without a scheme (e.g. `host/socket/peer/websocket`).
+    const url = new URL(peerWebsocketUrl.includes('://') ? peerWebsocketUrl : `https://${peerWebsocketUrl}`);
+    url.protocol = url.protocol.replace('http', 'ws');
     url.pathname = url.pathname.replace(/\/socket\/peer\/websocket$/, AGENT_SOCKET_PATH);
     return url.href;
   }
