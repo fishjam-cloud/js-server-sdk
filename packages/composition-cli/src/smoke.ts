@@ -1,4 +1,5 @@
 import { fileURLToPath } from 'node:url';
+import { inspect } from 'node:util';
 import { Worker } from 'node:worker_threads';
 import { build } from 'esbuild';
 import type { Manifest } from './manifests';
@@ -83,7 +84,7 @@ function loadInWorker(bundleUrl: URL, timeoutMs: number): Promise<string[]> {
       finish(isComponent ? [] : ['default export is not a React component']);
     });
     worker.once('error', (err) => {
-      finish([`bundle threw while loading: ${err instanceof Error ? err.message : String(err)}`]);
+      finish([`bundle threw while loading: ${err instanceof Error ? err.message : inspect(err)}`]);
     });
     worker.once('exit', () => {
       finish(['bundle exited before the smoke check completed']);
